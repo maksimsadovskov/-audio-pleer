@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аудиоплеер</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Actor&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/styles/main.css">
+</head>
+<body>
+    <div id="app"></div>
+    <script src="dist/bundle.js"></script>
+    <script>
+      // Скрипт для отображения ширины страницы
+      function updateWidthDisplay() {
+        let widthDisplay = document.getElementById('width-display');
+        if (!widthDisplay) {
+          widthDisplay = document.createElement('div');
+          widthDisplay.id = 'width-display';
+          widthDisplay.style.cssText = 'position: fixed; top: 80px; right: 10px; background: #FC6D3E; color: white; padding: 10px 15px; border-radius: 5px; font-family: Arial, sans-serif; font-size: 14px; z-index: 10000; box-shadow: 0 2px 10px rgba(0,0,0,0.3);';
+          document.body.appendChild(widthDisplay);
+        }
+        const width = window.innerWidth;
+        const isDesktop = width >= 1440;
+        widthDisplay.textContent = `Ширина: ${width}px ${isDesktop ? '(Десктоп)' : '(Мобильная)'}`;
+      }
+      
+      updateWidthDisplay();
+      window.addEventListener('resize', updateWidthDisplay);
+    </script>
+  </body>
+</html>
+

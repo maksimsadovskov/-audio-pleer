@@ -1,0 +1,2011 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Actor", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  background: #F5F5F5;
+  min-height: 100vh;
+  color: #333;
+  overflow-x: hidden;
+}
+
+#app {
+  width: 100%;
+  padding: 0 16px;
+  padding-bottom: 120px; /* Отступ для фиксированного плеера */
+  background: #F5F5F5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Header - Mobile First (360px) */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  padding: 15px 0;
+  margin: 0 -16px 20px -16px;
+  background: #ffffff;
+}
+
+.header-logo-container {
+  height: 30px;
+  display: flex;
+  align-items: center;
+}
+
+.header-logo {
+  height: 30px;
+  width: auto;
+  display: block;
+  max-width: 178px;
+}
+
+.header-logo-fallback {
+  height: 30px;
+  line-height: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #667eea;
+  white-space: nowrap;
+}
+
+.header-user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+}
+
+/* Увеличиваем кликабельную область аватара + имени на мобиле */
+@media (max-width: 1439px) {
+  .header-user-info {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .header-user-info::before {
+    content: "";
+    position: absolute;
+    inset: -6px  -8px; /* чуть больше самих элементов */
+    border-radius: 999px;
+    background: transparent;
+    transition: background 0.2s ease;
+  }
+
+  .header-user-info:hover::before {
+    background: rgba(0, 0, 0, 0.04); /* легкий hover, чтобы было понятно, что зона кликабельна */
+  }
+}
+
+.header-avatar {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #667eea;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.header-username {
+  font-size: 14px;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 51px; /* 84px - 25px (avatar) - 8px (gap) = 51px */
+}
+
+/* Navigation - Mobile First (360px) */
+.navigation {
+  display: flex;
+  gap: 19px;
+  margin-bottom: 20px;
+  margin-top: 20px;
+}
+
+.nav-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  font-family: "Actor", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 12px;
+  letter-spacing: 0.01em;
+  transition: all 0.3s;
+  height: 44px;
+}
+
+.nav-button-tracks .nav-button-text {
+  letter-spacing: 0.08em; /* Растягиваем "Аудиокомпозиции" на 2 буквы */
+}
+
+.nav-button-favorites .nav-button-text {
+  letter-spacing: 0.03em; /* Растягиваем "Избранное" на 1 букву */
+}
+
+.nav-button-tracks {
+  width: 194px;
+  background: #FC6D3E;
+  border-radius: 30px;
+  color: white;
+  gap: 8px;
+  padding: 10px 16px;
+}
+
+.nav-button-tracks:hover {
+  background: #e55a2b;
+}
+
+.nav-button-favorites {
+  background: white;
+  border: none;
+  border-radius: 30px;
+  color: #11253D;
+  padding: 0 16px;
+  min-width: fit-content;
+}
+
+.nav-button-favorites:hover {
+  background: #f5f5f5;
+}
+
+.nav-button-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  fill: #FC6D3E;
+}
+
+.nav-button-tracks .nav-button-icon {
+  fill: #FC6D3E;
+}
+
+.nav-button-text {
+  white-space: nowrap;
+}
+
+.nav-button.active {
+  opacity: 1;
+}
+
+/* Auth Page - Mobile First */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 50px);
+  padding: 20px 0;
+}
+
+.auth-form {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-title {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #333;
+  font-size: 20px;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 5px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.auth-button {
+  width: 100%;
+  padding: 12px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-bottom: 10px;
+}
+
+.auth-button:hover {
+  background: #5568d3;
+}
+
+.auth-toggle-button {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  color: #667eea;
+  border: 1px solid #667eea;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.auth-toggle-button:hover {
+  background: #667eea;
+  color: white;
+}
+
+.auth-error {
+  color: #ff6b6b;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Main Page - Mobile First */
+.main-page,
+.favourite-page {
+  background: #F5F5F5;
+  padding: 20px 0;
+}
+
+.page-title {
+  margin-bottom: 20px;
+  color: #333;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+
+.main-page .page-title {
+  display: block;
+}
+
+.tracks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Sentinel элемент для ленивой подгрузки (мобильная версия) */
+.mobile-load-more-sentinel {
+  height: 1px;
+  width: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.desktop-tracks-table {
+  display: none;
+}
+
+.desktop-page-title {
+  display: none;
+}
+
+/* Блок track - БЭМ методология */
+.track {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  gap: 12px;
+}
+
+.track__poster {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+  position: relative;
+  cursor: pointer;
+  padding: 8px;
+  margin: -8px;
+  box-sizing: content-box;
+}
+
+/* Увеличиваем кликабельную область постера через padding */
+.track__poster-placeholder {
+  width: 70px;
+  height: 70px;
+  background: #E0E0E0;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  pointer-events: none;
+}
+
+.track__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.track__title {
+  font-family: "Actor", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #11253D;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track__artist {
+  font-family: "Actor", sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 12px;
+  letter-spacing: 0.01em;
+  color: #AAAAAA;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track__duration {
+  color: #999;
+  font-size: 12px;
+  display: none; /* Скрываем время на мобиле */
+}
+
+.track__actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.track__button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  position: relative;
+}
+
+.track__button--favorite .heart-icon {
+  width: 24px;
+  height: 24px;
+  fill: #C4C4C4;
+  stroke: #C4C4C4;
+  opacity: 1;
+  transition: all 0.3s;
+}
+
+.track__button--favorite svg.heart-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.track__button--favorite--active .heart-icon {
+  fill: #FC6D3E !important;
+  stroke: #FC6D3E !important;
+}
+
+.track__button--favorite--active {
+  box-shadow: 0 0 20px rgba(252, 109, 62, 0.9), 0 0 12px rgba(252, 109, 62, 0.6), 0 0 6px rgba(252, 109, 62, 0.4) !important;
+  background: rgba(252, 109, 62, 0.05) !important;
+}
+
+.track__button--favorite--active::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(252, 109, 62, 0.4) 0%, rgba(252, 109, 62, 0.1) 50%, transparent 80%);
+  z-index: -1;
+  pointer-events: none;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+.track__button--favorite:hover .heart-icon {
+  opacity: 0.6;
+}
+
+.track__button--favorite:hover {
+  background: transparent;
+}
+
+.track__button--more {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-left: 8px;
+}
+
+.track__button--more:hover {
+  opacity: 0.7;
+}
+
+/* Базовый размер и цвет иконки "три точки" */
+.track__button--more .more-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  flex-shrink: 0;
+  color: #C4C4C4; /* базовое состояние — светлое */
+}
+
+.track__button--more svg.more-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  flex-shrink: 0;
+  color: #C4C4C4; /* базовое состояние — светлое */
+}
+
+.track__button--more:hover .more-icon,
+.track__button--more:hover svg.more-icon {
+  color: #999999; /* hover — чуть темнее */
+}
+
+/* Обратная совместимость - старые классы (для постепенного перехода на БЭМ) */
+.track-item,
+.track {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  gap: 12px;
+}
+
+.track-poster,
+.track__poster {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+  position: relative;
+  cursor: pointer;
+  padding: 8px;
+  margin: -8px;
+  box-sizing: content-box;
+}
+
+.track-poster-placeholder,
+.track__poster-placeholder {
+  width: 70px;
+  height: 70px;
+  background: #E0E0E0;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  pointer-events: none;
+}
+
+.track-poster-img,
+.track__poster-img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+
+.track-info,
+.track__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-title,
+.track__title {
+  font-family: "Actor", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #11253D;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-artist,
+.track__artist {
+  font-family: "Actor", sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 12px;
+  letter-spacing: 0.01em;
+  color: #AAAAAA;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-duration,
+.track__duration {
+  color: #999;
+  font-size: 12px;
+  display: none; /* Скрываем время на мобиле */
+}
+
+.track-actions,
+.track__actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.track-favorite-button,
+.track__button--favorite {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  position: relative;
+}
+
+.track-favorite-button .heart-icon,
+.track__button--favorite .heart-icon {
+  width: 24px;
+  height: 24px;
+  fill: #C4C4C4;
+  stroke: #C4C4C4;
+  opacity: 1;
+  transition: all 0.3s;
+}
+
+.track-favorite-button svg.heart-icon,
+.track__button--favorite svg.heart-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.track-favorite-button.active .heart-icon,
+.track-favorite-button.active svg.heart-icon,
+.track__button--favorite--active .heart-icon,
+.track__button--favorite--active svg.heart-icon {
+  fill: #FC6D3E !important;
+  stroke: #FC6D3E !important;
+}
+
+.track-favorite-button.active,
+.track__button--favorite--active {
+  box-shadow: 0 0 20px rgba(252, 109, 62, 0.9), 0 0 12px rgba(252, 109, 62, 0.6), 0 0 6px rgba(252, 109, 62, 0.4) !important;
+  background: rgba(252, 109, 62, 0.05) !important;
+}
+
+.track-favorite-button.active::before,
+.track__button--favorite--active::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(252, 109, 62, 0.4) 0%, rgba(252, 109, 62, 0.1) 50%, transparent 80%);
+  z-index: -1;
+  pointer-events: none;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.track-favorite-button:hover .heart-icon,
+.track__button--favorite:hover .heart-icon {
+  opacity: 0.6;
+}
+
+.track-favorite-button:hover,
+.track__button--favorite:hover {
+  background: transparent;
+}
+
+.track-more-button,
+.track__button--more {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-left: 8px;
+}
+
+/* Десктопная таблица: три точки */
+@media (min-width: 1440px) {
+  .desktop-tracks-table .track-more-button .more-icon {
+    width: 24px;
+    height: 24px;
+    color: #C4C4C4;
+  }
+
+  .desktop-tracks-table .track-more-button svg.more-icon {
+    width: 24px;
+    height: 24px;
+    color: #C4C4C4;
+  }
+
+  .track-table-more .track-more-button .more-icon {
+    width: 24px;
+    height: 24px;
+    color: #C4C4C4;
+  }
+
+  .track-table-more .track-more-button svg.more-icon {
+    width: 24px;
+    height: 24px;
+    color: #C4C4C4;
+  }
+}
+
+/* Мобильный список и избранное: три точки */
+.tracks-list .track-more-button .more-icon {
+  width: 24px;
+  height: 24px;
+  color: #C4C4C4;
+}
+
+.tracks-list .track-more-button svg.more-icon {
+  width: 24px;
+  height: 24px;
+  color: #C4C4C4;
+}
+
+/* Панель настроек аккаунта (десктоп / планшет) */
+.account-settings-overlay {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+  z-index: 1500;
+}
+
+.account-settings-panel {
+  width: 320px;
+  max-width: 100%;
+  background: #ffffff;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: -4px 0 16px rgba(0, 0, 0, 0.1);
+}
+
+.account-settings-title {
+  font-family: "Actor", sans-serif;
+  font-size: 20px;
+  line-height: 1.2;
+  color: #11253D;
+}
+
+.account-settings-name-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.account-settings-label {
+  font-family: "Actor", sans-serif;
+  font-size: 14px;
+  color: #666666;
+}
+
+.account-settings-input {
+  height: 40px;
+  border-radius: 20px;
+  border: 1px solid #E0E0E0;
+  padding: 0 14px;
+  font-family: "Actor", sans-serif;
+  font-size: 14px;
+}
+
+.account-settings-input-file {
+  padding: 8px 12px;
+}
+
+.account-settings-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.account-settings-color-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.account-settings-color-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.account-settings-button {
+  height: 40px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-family: "Actor", sans-serif;
+  font-size: 14px;
+}
+
+.account-settings-button.primary {
+  background: #FC6D3E;
+  color: #ffffff;
+}
+
+.account-settings-button.secondary {
+  background: #F5F5F5;
+  color: #11253D;
+}
+
+.account-settings-button.danger {
+  background: #ffffff;
+  color: #FC6D3E;
+  border: 1px solid #FC6D3E;
+}
+
+/* Нижняя панель действий по треку (мобильная) */
+.track-actions-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 1500;
+}
+
+.track-actions-sheet {
+  width: 100%;
+  max-width: 480px;
+  background: #222;
+  color: #fff;
+  border-radius: 16px 16px 0 0;
+  padding: 16px 20px 24px;
+}
+
+.track-actions-title {
+  font-family: "Actor", sans-serif;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.track-actions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.track-actions-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: "Actor", sans-serif;
+  font-size: 14px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.track-actions-item:hover {
+  opacity: 0.8;
+}
+
+.track-actions-hint {
+  font-size: 12px;
+  color: #aaaaaa;
+  margin-bottom: 8px;
+}
+
+.track-actions-cancel {
+  width: 100%;
+  height: 40px;
+  border-radius: 20px;
+  border: none;
+  background: #ffffff;
+  color: #11253D;
+  font-family: "Actor", sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+  font-size: 16px;
+}
+
+/* Audio Player - Mobile First */
+.audio-player {
+  background: #F5F5F5;
+  padding: 14px 16px 16px 8px;
+  margin-top: auto;
+  margin-bottom: 0;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100vw;
+  z-index: 1000;
+}
+
+.player-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Верхняя секция: постер + информация + кнопка */
+.player-top-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+}
+
+/* Постер 60x60 */
+.player-poster {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+}
+
+.player-poster-placeholder {
+  width: 60px;
+  height: 60px;
+  background: #E0E0E0;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.player-poster-img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+
+/* Информация о треке */
+.player-track-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.player-title {
+  font-family: "Actor", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 12px;
+  letter-spacing: 0.01em;
+  color: #11253D;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
+}
+
+.player-heart-button {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.player-heart-button .heart-icon {
+  width: 24px;
+  height: 24px;
+  fill: #C4C4C4;
+  stroke: #C4C4C4;
+  opacity: 1;
+  transition: all 0.3s;
+}
+
+.player-heart-button {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.player-heart-button.active .heart-icon {
+  fill: #FC6D3E !important;
+  stroke: #FC6D3E !important;
+}
+
+.player-heart-button.active {
+  box-shadow: 0 0 16px rgba(252, 109, 62, 0.8), 0 0 8px rgba(252, 109, 62, 0.5), 0 0 4px rgba(252, 109, 62, 0.3) !important;
+}
+
+.player-heart-button.active::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(252, 109, 62, 0.25) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.player-heart-button:hover .heart-icon {
+  opacity: 0.7;
+}
+
+.player-artist {
+  font-family: "Actor", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 12px;
+  line-height: 12px;
+  letter-spacing: 0.01em;
+  color: #AAAAAA;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Кнопка play 40x40 справа вверху */
+.player-play-button {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+/* Секция проигрывателя */
+.player-progress-section {
+  width: 100%;
+}
+
+.player-progress-container {
+  display: flex;
+  align-items: center;
+  width: 336px;
+  height: 14px;
+}
+
+.player-current-time {
+  font-family: "Actor", sans-serif;
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 100%;
+  letter-spacing: 0.015em;
+  color: #AAAAAA;
+  width: 24px;
+  flex-shrink: 0;
+  text-align: left;
+  margin-right: 12px;
+}
+
+.player-duration {
+  font-family: "Actor", sans-serif;
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 100%;
+  letter-spacing: 0.015em;
+  color: #AAAAAA;
+  width: 24px;
+  flex-shrink: 0;
+  text-align: right;
+  margin-left: 12px;
+}
+
+.player-progress-wrapper {
+  height: 4px;
+  background: #E0E0E0;
+  border-radius: 2px;
+  position: relative;
+  width: 264px;
+  flex-shrink: 0;
+}
+
+.player-progress-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 4px;
+  width: 0%;
+  background: #FC6D3E;
+  border-radius: 2px;
+  transition: width 0.1s;
+}
+
+/* Desktop - 1440px and up */
+@media (min-width: 1440px) {
+  #app {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0;
+    padding-bottom: 100px; /* Отступ для фиксированного плеера */
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  /* Скрываем мобильные компоненты */
+  .app-header,
+  .navigation {
+    display: none;
+  }
+
+  /* Скрываем tracks-list только на главной странице, на странице избранного показываем */
+  .main-page .tracks-list {
+    display: none;
+  }
+
+  .favourite-page .tracks-list {
+    display: flex;
+  }
+
+  /* Показываем десктопные компоненты */
+  .desktop-tracks-table {
+    display: block;
+  }
+
+  .desktop-page-title {
+    display: block;
+  }
+
+  .main-page .page-title {
+    display: none;
+  }
+
+  /* Боковая панель 290x980 */
+  .sidebar {
+    width: 290px;
+    height: 980px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+
+  .sidebar-logo {
+    width: 289px;
+    height: 69px;
+    padding: 15px 0 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar-logo-img {
+    width: 289px;
+    height: 69px;
+    object-fit: contain;
+  }
+
+  .sidebar-nav {
+    background: #F5F5F5;
+    padding-top: 46px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .sidebar-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px 10px 28px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .sidebar-nav-item.active {
+    background: white;
+  }
+
+  .sidebar-nav-icon {
+    width: 32px;
+    height: 32px;
+    fill: none;
+    stroke: #FC6D3E;
+  }
+
+  .sidebar-nav-text {
+    font-family: "Actor", sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #11253D;
+  }
+
+  /* Обертка для контента и плеера */
+  .desktop-content-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* Основной контент */
+  .desktop-main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: white;
+  }
+
+  /* Верхняя панель с поиском */
+  .desktop-top-bar {
+    padding: 18px 47px 0 47px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 20px;
+  }
+
+  /* Поиск 798x53 */
+  .search-container {
+    width: 798px;
+  }
+
+  .search-wrapper {
+    width: 798px;
+    height: 53px;
+    background: #E0E0E0;
+    border-radius: 30px;
+    padding: 15px 12px;
+    cursor: text;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .search-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: #AAAAAA;
+  }
+
+  .search-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: "Actor", sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 12px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #A4A4A4;
+    outline: none;
+  }
+
+  .search-input::placeholder {
+    color: #A4A4A4;
+  }
+
+  /* Выпадающий список результатов поиска */
+  .search-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+  }
+
+  .search-result-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid #E8E8E8;
+    transition: background-color 0.2s;
+  }
+
+  .search-result-item * {
+    cursor: pointer;
+    pointer-events: none;
+  }
+
+  .search-result-item .search-result-favorite {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  .search-result-item:last-child {
+    border-bottom: none;
+  }
+
+  .search-result-item:hover {
+    background-color: #F5F5F5;
+  }
+
+  .search-result-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .search-result-title {
+    font-family: "Actor", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 18px;
+    color: #333;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .search-result-artist {
+    font-family: "Actor", sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    color: #AAAAAA;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .search-result-favorite {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+    margin-left: 12px;
+  }
+
+  .search-result-favorite:hover {
+    background-color: #F5F5F5;
+  }
+
+  .search-result-favorite .heart-icon {
+    width: 20px;
+    height: 20px;
+    fill: #C4C4C4;
+    stroke: #C4C4C4;
+  }
+
+  .search-result-favorite {
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .search-result-favorite.active .heart-icon {
+    fill: #FC6D3E !important;
+    stroke: #FC6D3E !important;
+  }
+
+  .search-result-favorite.active {
+    box-shadow: 0 0 16px rgba(252, 109, 62, 0.8), 0 0 8px rgba(252, 109, 62, 0.5), 0 0 4px rgba(252, 109, 62, 0.3) !important;
+  }
+
+  .search-result-favorite.active::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(252, 109, 62, 0.25) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .search-dropdown-empty {
+    padding: 16px;
+    text-align: center;
+    color: #AAAAAA;
+    font-size: 14px;
+  }
+
+  .search-container {
+    position: relative;
+  }
+
+  /* Пользователь 246x53 */
+  .desktop-user-info {
+    width: 246px;
+    height: 53px;
+    background: #E0E0E0;
+    border-radius: 30px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+  }
+
+  .desktop-user-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #667eea;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .desktop-username {
+    font-family: "Actor", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    color: #11253D;
+    flex: 1;
+  }
+
+  .desktop-user-arrow {
+    width: 6px;
+    height: 10px;
+    margin-right: 10px;
+  }
+
+  /* Заголовок "Аудифайлы и треки" */
+  .desktop-page-title {
+    font-family: "Actor", sans-serif;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #11253D;
+    padding: 0 47px;
+    margin-bottom: 25px;
+  }
+
+  /* Таблица */
+  .desktop-tracks-table {
+    padding: 0 47px;
+  }
+
+  .tracks-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .tracks-table-header {
+    height: 32px;
+    border-bottom: 1px solid #E0E0E0;
+  }
+
+  .tracks-table-header th {
+    text-align: left;
+    font-family: "Actor", sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 12px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #A4A4A4;
+    padding: 0;
+    padding-left: 5px;
+  }
+
+  /* Цвет иконок календаря и часов в заголовке таблицы */
+  .tracks-table-header svg {
+    fill: none;
+    stroke: #A4A4A4;
+  }
+
+  .tracks-table-header th:first-child {
+    width: 40px;
+  }
+
+  .tracks-table-header th:nth-child(2) {
+    width: 434px;
+  }
+
+  .tracks-table-header th:nth-child(3) {
+    width: 262px;
+  }
+
+  .tracks-table-header th:nth-child(4) {
+    width: 195px;
+  }
+
+  .tracks-table-header th:nth-child(5) {
+    width: 44px;
+  }
+
+  .tracks-table-header th:nth-child(6) {
+    width: 56px;
+  }
+
+  .tracks-table-header th:last-child {
+    width: 43px;
+  }
+
+  .tracks-table-row {
+    height: 88px;
+    border-bottom: 1px solid #E8E8E8;
+  }
+
+  .tracks-table-row:last-child {
+    border-bottom: none;
+  }
+
+  .tracks-table-row td {
+    padding: 0 0 0 5px;
+    vertical-align: middle;
+  }
+
+  .track-table-number {
+    width: 40px;
+    text-align: left;
+  }
+
+  .track-table-poster {
+    width: 70px;
+    height: 70px;
+    display: inline-block;
+  }
+
+  .track-table-poster img,
+  .track-poster-img,
+  .track__poster-img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+  }
+
+  .track-table-title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .track-table-title-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .track-table-title {
+    font-family: "Actor", sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #11253D;
+  }
+
+  .track-table-artist {
+    font-family: "Actor", sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 12px;
+    letter-spacing: 0.01em;
+    color: #AAAAAA;
+    margin-top: 4px;
+  }
+
+  .track-table-album {
+    font-family: "Actor", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    color: #11253D;
+  }
+
+  .track-table-date {
+    font-family: "Actor", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 12px;
+    letter-spacing: 0.01em;
+    color: #AAAAAA;
+    vertical-align: middle;
+  }
+
+  .track-table-favorite {
+    text-align: center;
+  }
+
+  .track-table-favorite .track-favorite-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .track-table-favorite .heart-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .track-table-favorite svg.heart-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .track-table-favorite .track-favorite-button .heart-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .track-table-duration {
+    font-family: "Actor", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 12px;
+    color: #AAAAAA;
+    text-align: center;
+  }
+
+  .track-table-more {
+    text-align: center;
+  }
+
+  .track-table-more .track-more-button {
+    padding: 8px;
+  }
+
+  .track-table-more .track-more-button .more-icon {
+    width: 24px;
+    height: 24px;
+    color: #C4C4C4;
+  }
+
+  .track-table-more .track-more-button svg.more-icon {
+    width: 24px;
+    height: 24px;
+    color: #C4C4C4;
+  }
+
+  .track-table-more svg.more-icon {
+    width: 24px;
+    height: 24px;
+    color: #C4C4C4;
+  }
+
+  .track-table-more .track-more-button:hover .more-icon,
+  .track-table-more .track-more-button:hover svg.more-icon {
+    color: #999999;
+  }
+
+  /* Проигрыватель */
+  .audio-player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    padding: 0;
+    background: white;
+    width: 100vw;
+    z-index: 1000;
+    flex-shrink: 0;
+  }
+
+  .audio-player .player-content {
+    padding: 0 47px;
+  }
+
+  .player-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 100px;
+    position: relative;
+  }
+
+  /* Блок слева 434x88 */
+  .player-left-block {
+    width: 434px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .player-poster {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+  }
+
+  .player-poster-placeholder {
+    width: 60px;
+    height: 60px;
+    background: #E0E0E0;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+
+  .player-poster-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+  }
+
+  .player-track-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .player-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    width: fit-content;
+  }
+
+  .player-title {
+    font-family: "Actor", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 12px;
+    letter-spacing: 0.01em;
+    color: #11253D;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+  }
+
+  .player-heart-button {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .player-heart-button .heart-icon {
+    width: 24px;
+    height: 24px;
+    opacity: 1;
+  }
+
+  .player-artist {
+    font-family: "Actor", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 12px;
+    line-height: 12px;
+    letter-spacing: 0.01em;
+    color: #AAAAAA;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Плеер 681x60 на 84px правее */
+  .player-block {
+    width: 681px;
+    height: 60px;
+    margin-left: 50px;
+    margin-top: 50px;
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+    position: relative;
+  }
+
+  .player-progress-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 60px;
+    gap: 12px;
+  }
+
+  .player-current-time,
+  .player-duration {
+    font-family: "Actor", sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 100%;
+    letter-spacing: 0.015em;
+    color: #AAAAAA;
+    width: 24px;
+    flex-shrink: 0;
+  }
+
+  .player-current-time {
+    text-align: left;
+  }
+
+  .player-duration {
+    text-align: right;
+  }
+
+  .player-progress-wrapper {
+    flex: 1;
+    height: 4px;
+    background: #E0E0E0;
+    border-radius: 2px;
+    position: relative;
+  }
+
+  .player-progress-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 4px;
+    width: 0%;
+    background: #FC6D3E;
+    border-radius: 2px;
+    transition: width 0.1s;
+  }
+
+  /* Регулировка звука: иконка + слайдер */
+  .player-volume-control {
+    position: absolute;
+    right: 30px;
+    bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .player-volume-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .player-volume-bar-wrapper {
+    width: 72px;
+    height: 12px;
+    display: flex;
+    align-items: center;
+  }
+
+  .player-volume-bar-track {
+    position: relative;
+    width: 72px;
+    height: 4px;
+    background: #E8E8E8;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+
+  .player-volume-bar-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0%;
+    background: #FC6D3E;
+    border-radius: 2px;
+  }
+
+  .player-volume-thumb {
+    position: absolute;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #FC6D3E;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  /* Ряд управляющих кнопок над полосой прогресса (десктоп) */
+  .player-controls {
+    position: absolute;
+    left: 50%;
+    top: -25px; /* поднимаем выше, чтобы весь ряд был на 6px над дорожкой (центральная кнопка 40px, её нижний край должен быть на 6px выше дорожки) */
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .player-control-button {
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .player-control-button--small .player-control-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .player-main-play-button {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+
+  /* На десктопе показываем контент страниц */
+  .main-page,
+  .favourite-page {
+    display: block;
+    background: white;
+  }
+
+  /* Страница избранного на десктопе - общий отступ для всего контента */
+  .favourite-page {
+    padding: 0 47px;
+  }
+
+  /* Заголовок страницы избранного на десктопе */
+  .favourite-page .page-title {
+    font-family: "Actor", sans-serif;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #11253D;
+    margin-top: 20px;
+    margin-bottom: 25px;
+  }
+
+  /* Список треков на странице избранного на десктопе */
+  .favourite-page .tracks-list {
+    padding: 0;
+  }
+
+  /* Пагинация для десктопа */
+  .desktop-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 47px;
+    margin-bottom: 0;
+  }
+
+  .pagination-button {
+    min-width: 40px;
+    height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #E0E0E0;
+    background: white;
+    border-radius: 4px;
+    font-family: "Actor", sans-serif;
+    font-size: 14px;
+    color: #11253D;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .pagination-button:hover {
+    background: #F5F5F5;
+  }
+
+  .pagination-button.active {
+    background: #FC6D3E;
+    color: white;
+    border-color: #FC6D3E;
+  }
+}
+
+/* Tablet - between 360px and 1440px */
+@media (min-width: 768px) and (max-width: 1439px) {
+  #app {
+    padding: 0 24px;
+  }
+
+  .header-username {
+    max-width: 150px;
+  }
+
+  .auth-form {
+    padding: 35px 30px;
+  }
+
+  .main-page,
+  .favourite-page {
+    padding: 24px 0;
+  }
+
+  .track-item {
+    padding: 14px;
+  }
+}
